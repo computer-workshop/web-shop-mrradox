@@ -369,3 +369,64 @@ footer p {
     background-color: #bd5715;
     transform: translateY(-2px);
 }
+
+/* صفحه محصولات */
+.products-page {
+    padding: 60px 8%;
+    text-align: center;
+    min-height: 70vh;
+}
+
+/* عنوان صفحه محصولات */
+.products-page h2 {
+    color: #E87524;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* توضیحات زیر عنوان */
+.products-page > p {
+    color: #cccccc;
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+/* فاصله کارت‌های محصولات */
+.products-page .product-list {
+    margin-top: 30px;
+    gap: 25px;
+}
+
+/* ظاهر کارت‌های محصولات */
+.products-page .product-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 300px;
+    padding: 25px 18px;
+}
+
+/* قیمت محصولات */
+.products-page .product-card strong {
+    color: #E87524;
+    font-size: 17px;
+}
+
+/* توضیحات کارت‌ها */
+.products-page .product-card p {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+/* نمایش بهتر در موبایل */
+@media (max-width: 600px) {
+    .products-page {
+        padding: 40px 5%;
+    }
+
+    .products-page h2 {
+        font-size: 24px;
+    }
+}
