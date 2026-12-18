@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>سبد خرید | Radox Studio</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">خانه</a>
+            <a href="products.html">محصولات</a>
+            <a href="index.html#about">درباره ما</a>
+            <a href="cart.html">سبد خرید</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="products-section">
+
+            <h1>سبد خرید من</h1>
+
+            <div id="cart-items"></div>
+
+            <h2 id="cart-total">
+                مبلغ کل: ۰ تومان
+            </h2>
+
+            <div class="cart-actions">
+
+                <button class="product-button" onclick="clearCart()">
+                    خالی کردن سبد خرید
+                </button>
+
+                <button class="product-button" onclick="checkout()">
+                    تکمیل خرید
+                </button>
+
+            </div>
+
+            <p id="checkout-message"></p>
+
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
