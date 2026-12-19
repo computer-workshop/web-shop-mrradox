@@ -1,3 +1,4 @@
+
 // ==========================================
 // اطلاعات محصولات فروشگاه
 // ==========================================
@@ -108,6 +109,149 @@ function saveCart() {
         "radox-cart",
         JSON.stringify(cart)
     );
+}
+
+// ==========================================
+// مدیریت تاریخچه سفارش‌ها
+// ==========================================
+
+// بررسی اعتبار سفارش ذخیره‌شده
+function isValidOrder(order) {
+
+    return order &&
+        Number.isSafeInteger(order.id) &&
+        typeof order.date === "string" &&
+        Array.isArray(order.items) &&
+        order.items.length > 0 &&
+        Number.isSafeInteger(order.subtotal) &&
+        Number.isSafeInteger(order.shipping) &&
+        Number.isSafeInteger(order.total) &&
+        order.total > 0 &&
+        order.items.every(function(item) {
+            return isValidCartItem(item);
+        });
+}
+
+// دریافت سفارش‌های قبلی
+function loadOrders() {
+
+    try {
+
+        const savedOrders = JSON.parse(
+            localStorage.getItem("radox-orders")
+        );
+
+        if (!Array.isArray(savedOrders)) {
+            return [];
+        }
+
+        return savedOrders
+            .filter(isValidOrder)
+            .map(function(order) {
+
+                return {
+                    id: order.id,
+                    date: order.date,
+
+                    items: order.items.map(function(item) {
+
+                        const product = products.find(function(product) {
+                            return product.id === item.id;
+                        });
+
+                        return {
+                            id: product.id,
+                            name: product.name,
+                            price: product.price,
+                            quantity: item.quantity
+                        };
+                    }),
+
+                    subtotal: order.subtotal,
+                    shipping: order.shipping,
+                    total: order.total
+                };
+            });
+
+    } catch (error) {
+
+        console.log("اطلاعات تاریخچه سفارش‌ها نامعتبر است.");
+        return [];
+    }
+}
+
+// آرایه سفارش‌های قبلی
+let orders = loadOrders();
+
+// ذخیره تاریخچه سفارش‌ها
+function saveOrders() {
+
+    localStorage.setItem(
+        "radox-orders",
+        JSON.stringify(orders)
+    );
+}
+
+// نمایش تاریخچه سفارش‌ها
+function renderOrderHistory() {
+
+    const historyElement = document.getElementById("order-history");
+
+    if (!historyElement) return;
+
+    historyElement.innerHTML = "";
+
+    if (orders.length === 0) {
+
+        historyElement.innerHTML =
+            "<p>هنوز هیچ سفارشی ثبت نکرده‌اید.</p>";
+
+        return;
+    }
+
+    orders.forEach(function(order) {
+
+        let itemsHTML = "";
+
+        order.items.forEach(function(item) {
+
+            itemsHTML += `
+                <p>
+                    ${item.name}
+                    - تعداد: ${item.quantity}
+                    - قیمت:
+                    ${item.price.toLocaleString("fa-IR")} تومان
+                </p>
+            `;
+        });
+
+        historyElement.innerHTML += `
+            <article class="product-card">
+
+                <h3>سفارش شماره ${order.id}</h3>
+
+                <p>تاریخ: ${order.date}</p>
+
+                ${itemsHTML}
+
+                <p>
+                    مبلغ کالاها:
+                    ${order.subtotal.toLocaleString("fa-IR")} تومان
+                </p>
+
+                <p>
+                    هزینه ارسال:
+                    ${order.shipping.toLocaleString("fa-IR")} تومان
+                </p>
+
+                <strong>
+                    مبلغ نهایی:
+                    ${order.total.toLocaleString("fa-IR")} تومان
+                </strong>
+
+            </article>
+        `;
+    });
 }
 
 // ==========================================
@@ -433,7 +577,7 @@ function clearCart() {
 }
 
 // ==========================================
-// ثبت سفارش آزمایشی با اعتبارسنجی
+// ثبت سفارش آزمایشی
 // ==========================================
 
 function checkout() {
@@ -444,10 +588,8 @@ function checkout() {
         ".cart-actions button:last-child"
     );
 
-    // جلوگیری از ثبت چندباره سفارش
-    if (isCheckingOut) {
-        return;
-    }
+    // جلوگیری از ثبت چندباره
+    if (isCheckingOut) return;
 
     // بررسی خالی نبودن سبد خرید
     if (cart.length === 0) {
@@ -486,6 +628,38 @@ function checkout() {
             "در حال ثبت سفارش...";
     }
 
+    // ساخت نسخه مستقل از محصولات سفارش
+    const orderItems = cart.map(function(item) {
+
+        return {
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity
+        };
+    });
+
+    // ساخت سفارش جدید
+    const newOrder = {
+
+        id: Date.now(),
+
+        date: new Date().toLocaleString("fa-IR"),
+
+        items: orderItems,
+
+        subtotal: summary.subtotal,
+
+        shipping: summary.shipping,
+
+        total: summary.total
+    };
+
+    // افزودن سفارش به تاریخچه
+    orders.push(newOrder);
+
+    saveOrders();
+
     // نمایش پیام موفقیت
     if (message) {
 
@@ -502,7 +676,7 @@ function checkout() {
     renderCart();
     updateCartCount();
 
-    // پایان عملیات ثبت سفارش
+    // پایان ثبت سفارش
     isCheckingOut = false;
 
     if (checkoutButton) {
@@ -525,3 +699,5 @@ renderProducts();
 renderCart();
 
 updateCartCount();
+
+renderOrderHistory();
