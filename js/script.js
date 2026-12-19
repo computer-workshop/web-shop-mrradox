@@ -30,8 +30,49 @@ const products = [
     }
 ];
 
-// دریافت سبد خرید از حافظه مرورگر
-let cart = JSON.parse(localStorage.getItem("radox-cart")) || [];
+// بررسی اعتبار اطلاعات یک محصول در سبد خرید
+function isValidCartItem(item) {
+    return item &&
+        Number.isInteger(item.id) &&
+        products.some(function(product) {
+            return product.id === item.id;
+        }) &&
+        Number.isInteger(item.quantity) &&
+        item.quantity > 0 &&
+        item.quantity <= 99;
+}
+
+// دریافت و اعتبارسنجی سبد خرید
+function loadCart() {
+    try {
+        const savedCart = JSON.parse(
+            localStorage.getItem("radox-cart")
+        );
+
+        if (!Array.isArray(savedCart)) {
+            return [];
+        }
+
+        return savedCart
+            .filter(isValidCartItem)
+            .map(function(item) {
+                const product = products.find(function(product) {
+                    return product.id === item.id;
+                });
+
+                return {
+                    ...product,
+                    quantity: item.quantity
+                };
+            });
+
+    } catch (error) {
+        console.log("اطلاعات سبد خرید نامعتبر است.");
+        return [];
+    }
+}
+
+let cart = loadCart();
 
 // ذخیره سبد خرید
 function saveCart() {
@@ -51,13 +92,11 @@ function renderProducts() {
 
         productList.innerHTML += `
             <article class="product-card">
-
                 <div class="product-image">
                     ${product.image}
                 </div>
 
                 <h3>${product.name}</h3>
-
                 <p>${product.description}</p>
 
                 <strong>
@@ -68,7 +107,6 @@ function renderProducts() {
                     onclick="addToCart(${product.id})">
                     افزودن به سبد خرید
                 </button>
-
             </article>
         `;
     });
@@ -81,29 +119,32 @@ function addToCart(productId) {
         return product.id === productId;
     });
 
-    if (selectedProduct) {
+    if (!selectedProduct) return;
 
-        const existingProduct = cart.find(function(item) {
-            return item.id === productId;
-        });
+    const existingProduct = cart.find(function(item) {
+        return item.id === productId;
+    });
 
-        if (existingProduct) {
+    if (existingProduct) {
 
-            existingProduct.quantity++;
-
-        } else {
-
-            cart.push({
-                ...selectedProduct,
-                quantity: 1
-            });
+        if (existingProduct.quantity >= 99) {
+            alert("حداکثر تعداد مجاز برای هر محصول ۹۹ عدد است.");
+            return;
         }
 
-        saveCart();
-        updateCartCount();
+        existingProduct.quantity++;
 
-        alert(selectedProduct.name + " به سبد خرید اضافه شد.");
+    } else {
+
+        cart.push({
+            ...selectedProduct,
+            quantity: 1
+        });
     }
+
+    saveCart();
+    updateCartCount();
+    alert(selectedProduct.name + " به سبد خرید اضافه شد.");
 }
 
 // نمایش تعداد محصولات
@@ -111,16 +152,15 @@ function updateCartCount() {
 
     const cartCount = document.getElementById("cart-count");
 
-    if (cartCount) {
+    if (!cartCount) return;
 
-        let count = 0;
+    let count = 0;
 
-        cart.forEach(function(product) {
-            count += product.quantity;
-        });
+    cart.forEach(function(product) {
+        count += product.quantity;
+    });
 
-        cartCount.textContent = count;
-    }
+    cartCount.textContent = count.toLocaleString("fa-IR");
 }
 
 // نمایش سبد خرید
@@ -183,17 +223,34 @@ function renderCart() {
         });
     }
 
-    document.getElementById("cart-total").textContent =
-        "مبلغ کل: " + total.toLocaleString("fa-IR") + " تومان";
+    const cartTotal = document.getElementById("cart-total");
+
+    if (cartTotal) {
+        cartTotal.textContent =
+            "مبلغ کل: " + total.toLocaleString("fa-IR") + " تومان";
+    }
 }
 
 // تغییر تعداد محصول
 function changeQuantity(index, amount) {
 
-    cart[index].quantity += amount;
+    if (!Number.isInteger(index) ||
+        !Number.isInteger(amount) ||
+        !cart[index]) {
+        return;
+    }
 
-    if (cart[index].quantity <= 0) {
+    const newQuantity = cart[index].quantity + amount;
+
+    if (newQuantity > 99) {
+        alert("حداکثر تعداد مجاز ۹۹ عدد است.");
+        return;
+    }
+
+    if (newQuantity <= 0) {
         cart.splice(index, 1);
+    } else {
+        cart[index].quantity = newQuantity;
     }
 
     saveCart();
@@ -203,6 +260,10 @@ function changeQuantity(index, amount) {
 
 // حذف محصول
 function removeFromCart(index) {
+
+    if (!Number.isInteger(index) || !cart[index]) {
+        return;
+    }
 
     cart.splice(index, 1);
 
@@ -228,7 +289,9 @@ function checkout() {
 
     if (cart.length === 0) {
 
-        message.textContent = "سبد خرید شما خالی است!";
+        if (message) {
+            message.textContent = "سبد خرید شما خالی است!";
+        }
 
         return;
     }
@@ -239,10 +302,12 @@ function checkout() {
         total += product.price * product.quantity;
     });
 
-    message.textContent =
-        "سفارش آزمایشی شما با مبلغ " +
-        total.toLocaleString("fa-IR") +
-        " تومان ثبت شد.";
+    if (message) {
+        message.textContent =
+            "سفارش آزمایشی شما با مبلغ " +
+            total.toLocaleString("fa-IR") +
+            " تومان ثبت شد.";
+    }
 
     cart = [];
 
@@ -252,6 +317,7 @@ function checkout() {
 }
 
 // اجرای توابع
+saveCart();
 renderProducts();
 renderCart();
 updateCartCount();
