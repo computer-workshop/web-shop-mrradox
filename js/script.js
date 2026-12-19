@@ -1,4 +1,3 @@
-
 // ==========================================
 // اطلاعات محصولات فروشگاه
 // ==========================================
@@ -41,7 +40,6 @@ const products = [
 const SHIPPING_COST = 150000;
 const FREE_SHIPPING_LIMIT = 10000000;
 
-// وضعیت ثبت سفارش
 let isCheckingOut = false;
 
 // ==========================================
@@ -112,10 +110,49 @@ function saveCart() {
 }
 
 // ==========================================
+// نمایش اعلان داخل صفحه
+// ==========================================
+
+function showNotification(message, type = "success") {
+
+    // حذف اعلان قبلی
+    const oldNotification = document.querySelector(".notification");
+
+    if (oldNotification) {
+        oldNotification.remove();
+    }
+
+    // ساخت اعلان جدید
+    const notification = document.createElement("div");
+
+    notification.className = "notification " + type;
+    notification.textContent = message;
+
+    document.body.appendChild(notification);
+
+    // نمایش اعلان
+    setTimeout(function() {
+        notification.classList.add("show");
+    }, 10);
+
+    // حذف خودکار بعد از 3 ثانیه
+    setTimeout(function() {
+
+        notification.classList.remove("show");
+
+        setTimeout(function() {
+            notification.remove();
+        }, 300);
+
+    }, 3000);
+}
+
+// ==========================================
 // مدیریت تاریخچه سفارش‌ها
 // ==========================================
 
 // بررسی اعتبار سفارش ذخیره‌شده
+
 function isValidOrder(order) {
 
     return order &&
@@ -133,6 +170,7 @@ function isValidOrder(order) {
 }
 
 // دریافت سفارش‌های قبلی
+
 function loadOrders() {
 
     try {
@@ -181,9 +219,11 @@ function loadOrders() {
 }
 
 // آرایه سفارش‌های قبلی
+
 let orders = loadOrders();
 
 // ذخیره تاریخچه سفارش‌ها
+
 function saveOrders() {
 
     localStorage.setItem(
@@ -192,8 +232,10 @@ function saveOrders() {
     );
 }
 
-
+// ==========================================
 // نمایش تاریخچه سفارش‌ها
+// ==========================================
+
 function renderOrderHistory() {
 
     const historyElement = document.getElementById("order-history");
@@ -203,16 +245,24 @@ function renderOrderHistory() {
     historyElement.innerHTML = "";
 
     // بررسی خالی بودن تاریخچه سفارش‌ها
+
     if (orders.length === 0) {
 
         historyElement.innerHTML = `
             <div class="empty-orders">
+
                 <div class="empty-orders-icon">📦</div>
+
                 <h3>هنوز سفارشی ثبت نکرده‌اید</h3>
-                <p>بعد از ثبت سفارش، اطلاعات آن در این قسمت نمایش داده می‌شود.</p>
+
+                <p>
+                    بعد از ثبت سفارش، اطلاعات آن در این قسمت نمایش داده می‌شود.
+                </p>
+
                 <a href="products.html" class="orders-shop-button">
                     مشاهده محصولات
                 </a>
+
             </div>
         `;
 
@@ -220,6 +270,7 @@ function renderOrderHistory() {
     }
 
     // نمایش سفارش‌ها
+
     orders.forEach(function(order) {
 
         let itemsHTML = "";
@@ -306,6 +357,7 @@ function renderOrderHistory() {
         `;
     });
 }
+
 // ==========================================
 // نمایش محصولات
 // ==========================================
@@ -365,7 +417,11 @@ function addToCart(productId) {
 
         if (existingProduct.quantity >= 99) {
 
-            alert("حداکثر تعداد مجاز ۹۹ عدد است.");
+            showNotification(
+                "حداکثر تعداد مجاز ۹۹ عدد است.",
+                "error"
+            );
+
             return;
         }
 
@@ -382,7 +438,9 @@ function addToCart(productId) {
     saveCart();
     updateCartCount();
 
-    alert(selectedProduct.name + " به سبد خرید اضافه شد.");
+    showNotification(
+        selectedProduct.name + " به سبد خرید اضافه شد."
+    );
 }
 
 // ==========================================
@@ -531,7 +589,7 @@ function renderCart() {
 
                     <p>
                         تعداد:
-                        ${product.quantity}
+                        ${product.quantity.toLocaleString("fa-IR")}
                     </p>
 
                     <p>
@@ -580,7 +638,11 @@ function changeQuantity(index, amount) {
 
     if (newQuantity > 99) {
 
-        alert("حداکثر تعداد مجاز ۹۹ عدد است.");
+        showNotification(
+            "حداکثر تعداد مجاز ۹۹ عدد است.",
+            "error"
+        );
+
         return;
     }
 
@@ -641,9 +703,11 @@ function checkout() {
     );
 
     // جلوگیری از ثبت چندباره
+
     if (isCheckingOut) return;
 
     // بررسی خالی نبودن سبد خرید
+
     if (cart.length === 0) {
 
         if (message) {
@@ -655,9 +719,11 @@ function checkout() {
     }
 
     // محاسبه مبلغ سفارش
+
     const summary = calculateOrderSummary();
 
     // بررسی اعتبار مبلغ
+
     if (!Number.isSafeInteger(summary.total) ||
         summary.total <= 0) {
 
@@ -670,6 +736,7 @@ function checkout() {
     }
 
     // شروع ثبت سفارش
+
     isCheckingOut = true;
 
     if (checkoutButton) {
@@ -681,6 +748,7 @@ function checkout() {
     }
 
     // ساخت نسخه مستقل از محصولات سفارش
+
     const orderItems = cart.map(function(item) {
 
         return {
@@ -692,6 +760,7 @@ function checkout() {
     });
 
     // ساخت سفارش جدید
+
     const newOrder = {
 
         id: Date.now(),
@@ -708,11 +777,13 @@ function checkout() {
     };
 
     // افزودن سفارش به تاریخچه
+
     orders.push(newOrder);
 
     saveOrders();
 
     // نمایش پیام موفقیت
+
     if (message) {
 
         message.textContent =
@@ -722,6 +793,7 @@ function checkout() {
     }
 
     // خالی کردن سبد خرید
+
     cart = [];
 
     saveCart();
@@ -729,6 +801,7 @@ function checkout() {
     updateCartCount();
 
     // پایان ثبت سفارش
+
     isCheckingOut = false;
 
     if (checkoutButton) {

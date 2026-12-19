@@ -1,4 +1,6 @@
-/* طراحی صفحه سبد خرید */
+/* ==================================
+   طراحی صفحه سبد خرید
+================================== */
 
 .products-section {
     max-width: 1100px;
@@ -10,16 +12,20 @@
     color: #E87524;
     text-align: center;
     margin-bottom: 35px;
+    font-size: 30px;
 }
+
+/* کارت‌های محصولات سبد خرید */
 
 #cart-items {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: 1fr;
     gap: 20px;
+
 }
 
 #cart-items .product-card {
-    background-color: #222222;
+    background-color: #222;
     border: 1px solid #79513A;
     border-radius: 12px;
     padding: 22px;
@@ -40,57 +46,186 @@
 #cart-items .product-card p {
     margin: 12px 0;
     line-height: 1.8;
+    color: #ddd;
+}
+
+/* دکمه‌های کارت محصولات */
+
+#cart-items .product-button,
+.cart-actions .product-button {
+    background-color: #E87524;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    margin: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#cart-items .product-button:hover,
+.cart-actions .product-button:hover {
+    background-color: #79513A;
+    transform: translateY(-2px);
+}
+
+.product-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* وضعیت سبد خرید خالی */
+
+#cart-items > p {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: #222;
+    border: 1px dashed #79513A;
+    border-radius: 12px;
+    padding: 35px 15px;
+    color: #ccc;
+    line-height: 2;
+}
+
+/* خلاصه سفارش */
+
+.order-summary {
+    background: #222;
+    border: 1px solid #79513A;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 35px;
+    color: white;
+}
+
+.order-summary h2 {
+    color: #E87524;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.order-summary p {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 18px 0;
+    color: #ddd;
+    line-height: 1.8;
+}
+
+.order-summary p strong {
+    color: white;
+}
+
+#shipping-message {
+    color: #E87524 !important;
+    justify-content: center !important;
+    text-align: center;
+}
+
+.order-summary hr {
+    border: none;
+    border-top: 1px solid #555;
+    margin: 22px 0;
 }
 
 #cart-total {
     text-align: center;
     color: #E87524;
-    margin: 35px 0;
-    font-size: 22px;
+    margin: 25px 0 5px;
+    font-size: 23px;
 }
+
+/* دکمه‌های اصلی سبد خرید */
 
 .cart-actions {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 15px;
+    margin-top: 25px;
 }
 
-.cart-actions .product-button,
-#cart-items .product-button {
-    background-color: #E87524;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 10px 18px;
-    margin: 5px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.cart-actions .product-button:hover,
-#cart-items .product-button:hover {
-    background-color: #79513A;
-}
+/* پیام ثبت سفارش */
 
 #checkout-message {
     text-align: center;
     color: #E87524;
-    font-size: 18px;
+    font-size: 16px;
+    line-height: 1.8;
     margin-top: 25px;
 }
 
+/* طراحی موبایل */
+
 @media (max-width: 600px) {
+
     .products-section {
         padding: 15px;
         margin: 25px auto;
+    }
+
+    .products-section h1 {
+        font-size: 24px;
     }
 
     #cart-items {
         grid-template-columns: 1fr;
     }
 
+    .order-summary {
+        padding: 17px;
+    }
+
+    .order-summary p {
+        font-size: 13px;
+    }
+
     #cart-total {
         font-size: 19px;
     }
+
+    .cart-actions {
+        flex-direction: column;
+    }
+
+    .cart-actions .product-button {
+        width: 100%;
+        margin: 0;
+    }
+}
+/* ==================================
+   اعلان‌های داخل صفحه
+================================== */
+
+.notification {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translate(-50%, -20px);
+    background: #222;
+    color: white;
+    border: 1px solid #E87524;
+    border-right: 5px solid #E87524;
+    border-radius: 8px;
+    padding: 15px 25px;
+    min-width: 250px;
+    max-width: 90%;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 9999;
+}
+
+.notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.notification.error {
+    border-color: #d9534f;
+    border-right-color: #d9534f;
 }
