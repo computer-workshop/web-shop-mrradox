@@ -192,6 +192,7 @@ function saveOrders() {
     );
 }
 
+
 // نمایش تاریخچه سفارش‌ها
 function renderOrderHistory() {
 
@@ -201,14 +202,24 @@ function renderOrderHistory() {
 
     historyElement.innerHTML = "";
 
+    // بررسی خالی بودن تاریخچه سفارش‌ها
     if (orders.length === 0) {
 
-        historyElement.innerHTML =
-            "<p>هنوز هیچ سفارشی ثبت نکرده‌اید.</p>";
+        historyElement.innerHTML = `
+            <div class="empty-orders">
+                <div class="empty-orders-icon">📦</div>
+                <h3>هنوز سفارشی ثبت نکرده‌اید</h3>
+                <p>بعد از ثبت سفارش، اطلاعات آن در این قسمت نمایش داده می‌شود.</p>
+                <a href="products.html" class="orders-shop-button">
+                    مشاهده محصولات
+                </a>
+            </div>
+        `;
 
         return;
     }
 
+    // نمایش سفارش‌ها
     orders.forEach(function(order) {
 
         let itemsHTML = "";
@@ -216,44 +227,85 @@ function renderOrderHistory() {
         order.items.forEach(function(item) {
 
             itemsHTML += `
-                <p>
-                    ${item.name}
-                    - تعداد: ${item.quantity}
-                    - قیمت:
-                    ${item.price.toLocaleString("fa-IR")} تومان
-                </p>
+                <div class="order-item">
+
+                    <span class="order-item-name">
+                        ${item.name}
+                    </span>
+
+                    <span>
+                        تعداد: ${item.quantity.toLocaleString("fa-IR")}
+                    </span>
+
+                    <span>
+                        ${item.price.toLocaleString("fa-IR")} تومان
+                    </span>
+
+                </div>
             `;
         });
 
         historyElement.innerHTML += `
-            <article class="product-card">
 
-                <h3>سفارش شماره ${order.id}</h3>
+            <article class="order-card">
 
-                <p>تاریخ: ${order.date}</p>
+                <div class="order-header">
 
-                ${itemsHTML}
+                    <h3>
+                        سفارش شماره
+                        ${order.id.toLocaleString("fa-IR")}
+                    </h3>
 
-                <p>
-                    مبلغ کالاها:
-                    ${order.subtotal.toLocaleString("fa-IR")} تومان
+                    <span class="order-status">
+                        ثبت شده
+                    </span>
+
+                </div>
+
+                <p class="order-date">
+                    تاریخ ثبت: ${order.date}
                 </p>
 
-                <p>
-                    هزینه ارسال:
-                    ${order.shipping.toLocaleString("fa-IR")} تومان
-                </p>
+                <div class="order-items">
 
-                <strong>
-                    مبلغ نهایی:
-                    ${order.total.toLocaleString("fa-IR")} تومان
-                </strong>
+                    <h4>محصولات سفارش</h4>
+
+                    ${itemsHTML}
+
+                </div>
+
+                <div class="order-totals">
+
+                    <p>
+                        مبلغ کالاها:
+                        <strong>
+                            ${order.subtotal.toLocaleString("fa-IR")} تومان
+                        </strong>
+                    </p>
+
+                    <p>
+                        هزینه ارسال:
+                        <strong>
+                            ${order.shipping.toLocaleString("fa-IR")} تومان
+                        </strong>
+                    </p>
+
+                    <div class="order-final-total">
+
+                        مبلغ نهایی:
+
+                        <strong>
+                            ${order.total.toLocaleString("fa-IR")} تومان
+                        </strong>
+
+                    </div>
+
+                </div>
 
             </article>
         `;
     });
 }
-
 // ==========================================
 // نمایش محصولات
 // ==========================================

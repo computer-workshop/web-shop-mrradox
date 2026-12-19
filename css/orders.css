@@ -1,0 +1,185 @@
+
+/* ==================================
+   طراحی صفحه تاریخچه سفارش‌ها
+================================== */
+
+.orders-section {
+    width: 90%;
+    max-width: 1100px;
+    margin: 60px auto;
+}
+
+.orders-section h2 {
+    color: #E87524;
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* کارت هر سفارش */
+
+.order-card {
+    background: #222;
+    border: 1px solid #79513A;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 15px;
+}
+
+.order-header h3 {
+    color: #E87524;
+    font-size: 19px;
+}
+
+.order-status {
+    background: rgba(232, 117, 36, 0.15);
+    color: #E87524;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.order-date {
+    color: #bbb;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+/* محصولات داخل سفارش */
+
+.order-items {
+    background: #171717;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.order-items h4 {
+    color: #E87524;
+    margin-bottom: 15px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #333;
+    font-size: 14px;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-item-name {
+    color: #fff;
+    font-weight: bold;
+}
+
+/* محاسبات مالی سفارش */
+
+.order-totals {
+    margin-top: 20px;
+}
+
+.order-totals p {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #ccc;
+    margin: 12px 0;
+}
+
+.order-final-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid #555;
+    padding-top: 18px;
+    margin-top: 18px;
+    color: #E87524;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* وضعیت تاریخچه خالی */
+
+.empty-orders {
+    text-align: center;
+    background: #222;
+    border: 1px dashed #79513A;
+    border-radius: 12px;
+    padding: 50px 20px;
+    color: #ccc;
+}
+
+.empty-orders-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.empty-orders h3 {
+    color: #E87524;
+    margin-bottom: 12px;
+}
+
+.empty-orders p {
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.orders-shop-button {
+    display: inline-block;
+    background: #E87524;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.orders-shop-button:hover {
+    background: #79513A;
+}
+
+/* نمایش در موبایل */
+
+@media (max-width: 600px) {
+
+    .orders-section {
+        width: 94%;
+        margin: 35px auto;
+    }
+
+    .order-card {
+        padding: 16px;
+    }
+
+    .order-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .order-totals p,
+    .order-final-total {
+        font-size: 13px;
+    }
+}
