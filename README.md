@@ -137,6 +137,7 @@ web-shop-mrradox/
 ├── cart.html
 ├── orders.html
 ├── README.md
+├── Report.pdf
 │
 ├── css/
 │   ├── style.css
@@ -190,3 +191,6 @@ Developer
 Radox Studio — Programming Workshop Project
 
 Fall 1405
+## Final Report
+
+The final project report is available in `Report.pdf` and summarizes the implementation, features, testing, Git workflow, and deployment.

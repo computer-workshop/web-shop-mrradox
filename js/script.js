@@ -191,6 +191,12 @@ function saveOrders() {
     );
 }
 
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+    })[character]);
+}
+
 // ==========================================
 // نمایش تاریخچه سفارش‌ها
 // ==========================================
@@ -275,6 +281,18 @@ function renderOrderHistory() {
                 <p class="order-date">
                     تاریخ ثبت: ${order.date}
                 </p>
+
+                ${order.buyer ? `
+                    <div class="order-buyer-details">
+                        <h4>اطلاعات خریدار</h4>
+                        <p>نام: ${escapeHTML(order.buyer.name)}</p>
+                        <p>تلفن: ${escapeHTML(order.buyer.phone)}</p>
+                        <p>استان: ${escapeHTML(order.buyer.province)}</p>
+                        <p>کد پستی: ${escapeHTML(order.buyer.postalCode)}</p>
+                        <p>نشانی: ${escapeHTML(order.buyer.address)}</p>
+                        <p>روش ارسال: ${escapeHTML(order.buyer.shippingMethod)}</p>
+                    </div>
+                ` : ""}
 
                 <div class="order-items">
 
@@ -703,122 +721,82 @@ function clearCart() {
 // ثبت سفارش آزمایشی
 // ==========================================
 
-function checkout() {
+function checkout(event) {
 
+    if (event) event.preventDefault();
+
+    const form = document.getElementById("buyer-form");
     const message = document.getElementById("checkout-message");
-
-    const checkoutButton = document.querySelector(
-        ".cart-actions button:last-child"
-    );
-
-    // جلوگیری از ثبت چندباره
+    const submitButton = form ? form.querySelector('button[type="submit"]') : null;
 
     if (isCheckingOut) return;
 
-    // بررسی خالی نبودن سبد خرید
-
     if (cart.length === 0) {
-
-        if (message) {
-            message.textContent =
-                "سبد خرید شما خالی است!";
-        }
-
+        if (message) message.textContent = "سبد خرید شما خالی است! ابتدا محصولی به سبد خرید اضافه کنید.";
         return;
     }
 
-    // محاسبه مبلغ سفارش
+    if (!form || !form.reportValidity()) return;
 
     const summary = calculateOrderSummary();
-
-    // بررسی اعتبار مبلغ
-
-    if (!Number.isSafeInteger(summary.total) ||
-        summary.total <= 0) {
-
-        if (message) {
-            message.textContent =
-                "خطا در محاسبه مبلغ سفارش!";
-        }
-
+    if (!Number.isSafeInteger(summary.total) || summary.total <= 0) {
+        if (message) message.textContent = "خطا در محاسبه مبلغ سفارش!";
         return;
     }
 
-    // شروع ثبت سفارش
+    const formData = new FormData(form);
+    const buyer = {
+        name: String(formData.get("buyerName") || "").trim(),
+        phone: String(formData.get("buyerPhone") || "").trim(),
+        province: String(formData.get("buyerProvince") || "").trim(),
+        postalCode: String(formData.get("buyerPostal") || "").trim(),
+        address: String(formData.get("buyerAddress") || "").trim(),
+        shippingMethod: String(formData.get("shippingMethod") || "").trim()
+    };
 
-    isCheckingOut = true;
-
-    if (checkoutButton) {
-
-        checkoutButton.disabled = true;
-
-        checkoutButton.textContent =
-            "در حال ثبت سفارش...";
+    if (Object.values(buyer).some(value => !value)) {
+        if (message) message.textContent = "لطفاً تمام مشخصات خریدار را تکمیل کنید.";
+        return;
     }
 
-    // ساخت نسخه مستقل از محصولات سفارش
+    isCheckingOut = true;
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "در حال ثبت سفارش...";
+    }
 
-    const orderItems = cart.map(function(item) {
-
-        return {
-            id: item.id,
-            name: item.name,
-            price: item.price,
-            quantity: item.quantity
-        };
-    });
-
-    // ساخت سفارش جدید
+    const orderItems = cart.map(item => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity
+    }));
 
     const newOrder = {
-
         id: Date.now(),
-
         date: new Date().toLocaleString("fa-IR"),
-
+        buyer: buyer,
         items: orderItems,
-
         subtotal: summary.subtotal,
-
         shipping: summary.shipping,
-
         total: summary.total
     };
 
-    // افزودن سفارش به تاریخچه
-
-    orders.push(newOrder);
-
-    saveOrders();
-
-    // نمایش پیام موفقیت
-
-    if (message) {
-
-        message.textContent =
-            "سفارش آزمایشی شما با مبلغ نهایی " +
-            summary.total.toLocaleString("fa-IR") +
-            " تومان با موفقیت ثبت شد.";
-    }
-
-    // خالی کردن سبد خرید
-
-    cart = [];
-
-    saveCart();
-    renderCart();
-    updateCartCount();
-
-    // پایان ثبت سفارش
-
-    isCheckingOut = false;
-
-    if (checkoutButton) {
-
-        checkoutButton.disabled = false;
-
-        checkoutButton.textContent =
-            "ثبت سفارش";
+    try {
+        orders.push(newOrder);
+        saveOrders();
+        localStorage.setItem("radox-last-order", JSON.stringify(newOrder));
+        cart = [];
+        saveCart();
+        window.location.href = "success.html";
+    } catch (error) {
+        orders = orders.filter(order => order.id !== newOrder.id);
+        if (message) message.textContent = "ثبت سفارش انجام نشد. فضای ذخیره‌سازی مرورگر را بررسی کنید.";
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = "ثبت نهایی سفارش";
+        }
+        isCheckingOut = false;
     }
 }
 
