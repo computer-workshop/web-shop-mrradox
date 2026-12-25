@@ -4,34 +4,206 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>محصولات | Radox Studio</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
     <header>
-        <nav>
+
+        <h1>Radox Studio</h1>
+
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="باز و بسته کردن منو"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            onclick="toggleMenu()">
+            ☰
+        </button>
+
+        <nav id="main-nav">
+
             <a href="index.html">خانه</a>
+
             <a href="products.html">محصولات</a>
+
             <a href="index.html#about">درباره ما</a>
+
             <a href="cart.html">
                 سبد خرید (<span id="cart-count">0</span>)
-                <a href="orders.html">سفارش‌های من</a>
             </a>
+
+            <a href="orders.html">سفارش‌های من</a>
+
         </nav>
+
     </header>
 
     <main>
+
         <section class="products-section">
 
             <h1>محصولات فروشگاه</h1>
 
             <div class="product-list" id="product-list">
 
+                <!-- محصول اول -->
+                <article
+                    class="product-card"
+                    data-product-id="1"
+                    data-price="3500000">
+
+                    <div class="product-image">
+                        <img
+                            src="images/gamepad.png"
+                            alt="دسته بازی حرفه‌ای"
+                            loading="lazy">
+                    </div>
+
+                    <h3>دسته بازی حرفه‌ای</h3>
+
+                    <p class="product-description">
+                        مناسب برای تجربه بهتر بازی
+                    </p>
+
+                    <strong>
+                        ۳,۵۰۰,۰۰۰ تومان
+                    </strong>
+
+                    <button
+                        class="product-button"
+                        onclick="showProductDetails(1)">
+                        مشاهده جزئیات
+                    </button>
+
+                    <button
+                        class="product-button"
+                        onclick="addToCart(1)">
+                        افزودن به سبد خرید
+                    </button>
+
+                </article>
+
+                <!-- محصول دوم -->
+                <article
+                    class="product-card"
+                    data-product-id="2"
+                    data-price="12000000">
+
+                    <div class="product-image">
+                        <img
+                            src="images/monitor.jpg"
+                            alt="مانیتور گیمینگ"
+                            loading="lazy">
+                    </div>
+
+                    <h3>مانیتور گیمینگ</h3>
+
+                    <p class="product-description">
+                        تصویر شفاف و کیفیت بالا
+                    </p>
+
+                    <strong>
+                        ۱۲,۰۰۰,۰۰۰ تومان
+                    </strong>
+
+                    <button
+                        class="product-button"
+                        onclick="showProductDetails(2)">
+                        مشاهده جزئیات
+                    </button>
+
+                    <button
+                        class="product-button"
+                        onclick="addToCart(2)">
+                        افزودن به سبد خرید
+                    </button>
+
+                </article>
+
+                <!-- محصول سوم -->
+                <article
+                    class="product-card"
+                    data-product-id="3"
+                    data-price="2800000">
+
+                    <div class="product-image">
+                        <img
+                            src="images/microphone.jpg"
+                            alt="میکروفون حرفه‌ای"
+                            loading="lazy">
+                    </div>
+
+                    <h3>میکروفون حرفه‌ای</h3>
+
+                    <p class="product-description">
+                        مناسب استریم و ضبط صدا
+                    </p>
+
+                    <strong>
+                        ۲,۸۰۰,۰۰۰ تومان
+                    </strong>
+
+                    <button
+                        class="product-button"
+                        onclick="showProductDetails(3)">
+                        مشاهده جزئیات
+                    </button>
+
+                    <button
+                        class="product-button"
+                        onclick="addToCart(3)">
+                        افزودن به سبد خرید
+                    </button>
+
+                </article>
+
+                <!-- محصول چهارم -->
+                <article
+                    class="product-card"
+                    data-product-id="4"
+                    data-price="8500000">
+
+                    <div class="product-image">
+                        <img
+                            src="images/chair.jpg"
+                            alt="صندلی گیمینگ"
+                            loading="lazy">
+                    </div>
+
+                    <h3>صندلی گیمینگ</h3>
+
+                    <p class="product-description">
+                        طراحی مناسب برای بازی و کار
+                    </p>
+
+                    <strong>
+                        ۸,۵۰۰,۰۰۰ تومان
+                    </strong>
+
+                    <button
+                        class="product-button"
+                        onclick="showProductDetails(4)">
+                        مشاهده جزئیات
+                    </button>
+
+                    <button
+                        class="product-button"
+                        onclick="addToCart(4)">
+                        افزودن به سبد خرید
+                    </button>
+
+                </article>
+
             </div>
 
         </section>
+
     </main>
 
     <script src="js/script.js"></script>

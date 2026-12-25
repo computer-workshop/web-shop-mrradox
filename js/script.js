@@ -2,36 +2,30 @@
 // اطلاعات محصولات فروشگاه
 // ==========================================
 
-const products = [
-    {
-        id: 1,
-        name: "دسته بازی حرفه‌ای",
-        description: "مناسب برای تجربه بهتر بازی",
-        price: 3500000,
-        image: "🎮"
-    },
-    {
-        id: 2,
-        name: "مانیتور گیمینگ",
-        description: "تصویر شفاف و کیفیت بالا",
-        price: 12000000,
-        image: "🖥️"
-    },
-    {
-        id: 3,
-        name: "میکروفون حرفه‌ای",
-        description: "مناسب استریم و ضبط صدا",
-        price: 2800000,
-        image: "🎙️"
-    },
-    {
-        id: 4,
-        name: "صندلی گیمینگ",
-        description: "طراحی مناسب برای بازی و کار",
-        price: 8500000,
-        image: "🪑"
-    }
-];
+// ==========================================
+// خواندن اطلاعات محصولات از کارت‌های HTML
+// ==========================================
+
+const products = Array.from(
+    document.querySelectorAll(".product-card[data-product-id]")
+).map(card => {
+    const image = card.querySelector(".product-image img");
+
+    return {
+        id: Number(card.dataset.productId),
+        name: card.querySelector("h3")?.textContent.trim() || "",
+        description: card.querySelector(".product-description")?.textContent.trim() || "",
+        price: Number(card.dataset.price),
+        image: image?.getAttribute("src") || ""
+    };
+}).filter(product =>
+    Number.isInteger(product.id) &&
+    product.id > 0 &&
+    product.name &&
+    Number.isSafeInteger(product.price) &&
+    product.price > 0 &&
+    product.image
+);
 
 // ==========================================
 // تنظیمات ارسال سفارش
@@ -47,15 +41,18 @@ let isCheckingOut = false;
 // ==========================================
 
 function isValidCartItem(item) {
-
-    return item &&
+    return (
+        item &&
         Number.isInteger(item.id) &&
-        products.some(function(product) {
-            return product.id === item.id;
-        }) &&
+        item.id > 0 &&
+        typeof item.name === "string" &&
+        item.name.trim() !== "" &&
+        Number.isSafeInteger(item.price) &&
+        item.price > 0 &&
         Number.isInteger(item.quantity) &&
-        item.quantity > 0 &&
-        item.quantity <= 99;
+        item.quantity >= 1 &&
+        item.quantity <= 99
+    );
 }
 
 // ==========================================
@@ -63,9 +60,7 @@ function isValidCartItem(item) {
 // ==========================================
 
 function loadCart() {
-
     try {
-
         const savedCart = JSON.parse(
             localStorage.getItem("radox-cart")
         );
@@ -74,26 +69,14 @@ function loadCart() {
             return [];
         }
 
-        return savedCart
-            .filter(isValidCartItem)
-            .map(function(item) {
-
-                const product = products.find(function(product) {
-                    return product.id === item.id;
-                });
-
-                return {
-                    ...product,
-                    quantity: item.quantity
-                };
-            });
+        return savedCart.filter(isValidCartItem);
 
     } catch (error) {
-
-        console.log("اطلاعات سبد خرید نامعتبر است.");
+        console.error("خطا در خواندن سبد خرید:", error);
         return [];
     }
 }
+
 
 let cart = loadCart();
 
@@ -171,6 +154,8 @@ function isValidOrder(order) {
 
 // دریافت سفارش‌های قبلی
 
+// دریافت سفارش‌های قبلی
+
 function loadOrders() {
 
     try {
@@ -183,33 +168,7 @@ function loadOrders() {
             return [];
         }
 
-        return savedOrders
-            .filter(isValidOrder)
-            .map(function(order) {
-
-                return {
-                    id: order.id,
-                    date: order.date,
-
-                    items: order.items.map(function(item) {
-
-                        const product = products.find(function(product) {
-                            return product.id === item.id;
-                        });
-
-                        return {
-                            id: product.id,
-                            name: product.name,
-                            price: product.price,
-                            quantity: item.quantity
-                        };
-                    }),
-
-                    subtotal: order.subtotal,
-                    shipping: order.shipping,
-                    total: order.total
-                };
-            });
+        return savedOrders.filter(isValidOrder);
 
     } catch (error) {
 
@@ -358,44 +317,94 @@ function renderOrderHistory() {
     });
 }
 
+
 // ==========================================
-// نمایش محصولات
+// نمایش جزئیات محصول
 // ==========================================
 
-function renderProducts() {
+function showProductDetails(productId) {
 
-    const productList = document.getElementById("product-list");
+    const product = products.find(function(item) {
+        return item.id === productId;
+    });
 
-    if (!productList) return;
+    if (!product) return;
 
-    productList.innerHTML = "";
+    // حذف پنجره قبلی در صورت وجود
+    closeProductDetails();
 
-    products.forEach(function(product) {
+    // ساخت پنجره جزئیات
+    const modal = document.createElement("div");
 
-        productList.innerHTML += `
-            <article class="product-card">
+    modal.className = "product-modal";
+    modal.id = "product-modal";
 
-                <div class="product-image">
-                    ${product.image}
-                </div>
+    modal.innerHTML = `
+        <div class="product-modal-content">
 
-                <h3>${product.name}</h3>
+            <button
+                class="modal-close"
+                onclick="closeProductDetails()">
+                ×
+            </button>
 
-                <p>${product.description}</p>
+            <div class="modal-product-image">
+                <img
+                    src="${product.image}"
+                    alt="${product.name}">
+            </div>
 
-                <strong>
-                    ${product.price.toLocaleString("fa-IR")} تومان
-                </strong>
+            <h2>${product.name}</h2>
 
-                <button class="product-button"
-                    onclick="addToCart(${product.id})">
-                    افزودن به سبد خرید
-                </button>
+            <p>${product.description}</p>
 
-            </article>
-        `;
+            <strong>
+                ${product.price.toLocaleString("fa-IR")} تومان
+            </strong>
+
+            <button
+                class="product-button"
+                onclick="addToCart(${product.id}); closeProductDetails();">
+                افزودن به سبد خرید
+            </button>
+
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    // بستن با کلیک روی فضای بیرون پنجره
+    modal.addEventListener("click", function(event) {
+        if (event.target === modal) {
+            closeProductDetails();
+        }
     });
 }
+
+
+// ==========================================
+// بستن پنجره جزئیات محصول
+// ==========================================
+
+function closeProductDetails() {
+
+    const modal = document.getElementById("product-modal");
+
+    if (modal) {
+        modal.remove();
+    }
+}
+
+
+// بستن پنجره جزئیات با کلید Escape
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeProductDetails();
+    }
+
+});
 
 // ==========================================
 // افزودن محصول به سبد خرید
@@ -819,10 +828,47 @@ function checkout() {
 
 saveCart();
 
-renderProducts();
-
 renderCart();
 
 updateCartCount();
 
 renderOrderHistory();
+// ==========================================
+// منوی همبرگری موبایل
+// ==========================================
+
+function toggleMenu() {
+
+    const nav = document.getElementById("main-nav");
+    const button = document.getElementById("menu-toggle");
+
+    if (!nav || !button) return;
+
+    nav.classList.toggle("active");
+
+    const isOpen = nav.classList.contains("active");
+
+    button.setAttribute("aria-expanded", isOpen);
+
+    button.textContent = isOpen ? "✕" : "☰";
+}
+
+
+// بستن منو بعد از انتخاب لینک
+
+document.querySelectorAll("#main-nav a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        const nav = document.getElementById("main-nav");
+        const button = document.getElementById("menu-toggle");
+
+        if (nav && button) {
+            nav.classList.remove("active");
+            button.setAttribute("aria-expanded", "false");
+            button.textContent = "☰";
+        }
+
+    });
+
+});

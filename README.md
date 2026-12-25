@@ -1,99 +1,192 @@
-# web-shop-project
-IUST Programming Workshop — Web Project (HTML/CSS + JavaScript)
-# Radox Studio 🎮
+Radox Studio 🎮
 
-A modern gaming equipment and computer accessories store built with HTML, CSS and JavaScript.
+IUST Programming Workshop — Web Development Project
 
-## About the Project
+Project Information
 
-Radox Studio is a responsive online store designed for gaming equipment and computer accessories.
+Store Name: Radox Studio
 
-The project was developed as part of a Computer Workshop course.
+Store Type: Gaming Equipment and Computer Accessories Store
 
-## Features
+Developer Name: Ashkan Barzegar
 
-- Responsive homepage design
-- Product listing with dynamic rendering
-- Shopping cart management
-- Add and remove products
-- Increase and decrease product quantities
-- Automatic order subtotal calculation
-- Shipping cost calculation
-- Free shipping for orders above 10,000,000 Toman
-- Checkout validation
-- Order history
-- LocalStorage data persistence
-- In-page notifications
-- Responsive design for mobile devices
+Student ID: 405400007
 
-## Technologies
+Course: Programming Workshop
 
-- HTML5
-- CSS3
-- JavaScript
-- Git
-- GitHub
+Instructor: Dr. Davoud Abadi Farahani
 
-## LocalStorage Structure
+Project Description
 
-The project uses LocalStorage to save shopping cart and order information.
+Radox Studio is a responsive online store for gaming equipment and computer accessories, developed using HTML, CSS, and JavaScript as a two-phase university programming workshop project.
 
-### Shopping Cart
+Live Demo
 
-Storage key:
+Visit Radox Studio
 
-`radox-cart`
+Features
 
-Each cart item contains:
+Phase 1 — HTML & CSS
 
-- `id`: Product identifier
-- `name`: Product name
-- `description`: Product description
-- `price`: Product price
-- `image`: Product image or emoji
-- `quantity`: Selected quantity
+Semantic HTML structure
 
-### Order History
+Responsive homepage design
 
-Storage key:
+Product categories and product cards
 
-`radox-orders`
+Special offers and featured products
 
-Each order contains:
+About Us and Contact sections
 
-- `id`: Unique order identifier
-- `date`: Order registration date
-- `items`: Ordered products
-- `subtotal`: Products total price
-- `shipping`: Shipping cost
-- `total`: Final order amount
+Responsive navigation and footer
 
-## Installation and Usage
+Phase 2 — JavaScript
 
-1. Clone the repository:
+Hamburger navigation menu
 
-   `git clone https://github.com/computer-workshop/web-shop-mrradox.git`
+Dynamic shopping cart
 
-2. Open the project folder in Visual Studio Code.
+Add products to cart
 
-3. Install the Live Server extension.
+Increase and decrease product quantities
 
-4. Open `index.html` using Live Server.
+Remove products from cart
 
-## Project Structure
+Automatic subtotal calculation
 
-- `index.html` - Homepage
-- `products.html` - Products page
-- `cart.html` - Shopping cart
-- `orders.html` - Order history
-- `css/` - Stylesheets
-- `js/script.js` - JavaScript functionality
-- `images/` - Project images
+Shipping cost calculation
 
-## Important Note
+Free shipping for orders above 10,000,000 Toman
 
-The checkout feature is a demonstration only. No real payment gateway or online transaction is connected.
+Product details modal
 
-## Developer
+Checkout and form validation
 
-Radox Studio - Computer Workshop Project
+Order registration
+
+Order history page
+
+LocalStorage persistence
+
+In-page notifications
+
+Technologies
+
+HTML5
+
+CSS3
+
+JavaScript (Vanilla JavaScript)
+
+DOM Manipulation
+
+LocalStorage
+
+Git
+
+GitHub
+
+GitHub Pages
+
+LocalStorage Structure
+
+The project uses browser LocalStorage to persist shopping cart and order information.
+
+Shopping Cart
+
+Storage Key: radox-cart
+
+Cart data includes:
+
+id: Product identifier
+
+name: Product name
+
+description: Product description
+
+price: Product price
+
+image: Product image path
+
+quantity: Selected quantity
+
+Order History
+
+Storage Key: radox-orders
+
+Each order includes:
+
+id: Unique order identifier
+
+date: Order registration date
+
+items: Ordered products
+
+subtotal: Products total price
+
+shipping: Shipping cost
+
+total: Final order amount
+
+Project Structure
+
+web-shop-mrradox/
+│
+├── index.html
+├── products.html
+├── cart.html
+├── orders.html
+├── README.md
+│
+├── css/
+│   ├── style.css
+│   ├── cart.css
+│   └── orders.css
+│
+├── js/
+│   └── script.js
+│
+└── images/
+    ├── accessories.jpg
+    ├── chair.jpg
+    ├── gamepad.png
+    ├── headset.jpeg
+    ├── keybourd.jpg
+    ├── mecanickeyboard.png
+    ├── microphone.jpg
+    ├── monitor.jpg
+    ├── mous.jpeg
+    ├── mouspad.jpg
+    └── razermous.jpg
+
+Installation and Usage
+
+Clone the repository:
+
+git clone https://github.com/computer-workshop/web-shop-mrradox.git
+
+Open the project folder in Visual Studio Code.
+
+Install the Live Server extension.
+
+Open index.html using Live Server.
+
+Deployment
+
+The project is deployed using GitHub Pages.
+
+Live Website:
+
+https://computer-workshop.github.io/web-shop-mrradox/
+
+Important Note
+
+The checkout process is a demonstration only. No real payment gateway or online transaction is connected.
+
+LocalStorage data is stored locally in the user's browser.
+
+Developer
+
+Radox Studio — Programming Workshop Project
+
+Fall 1405
