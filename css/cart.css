@@ -19,12 +19,16 @@
 
 #cart-items {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    align-items: start;
     gap: 20px;
-
+    direction: rtl;
 }
 
 #cart-items .product-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     background-color: #222;
     border: 1px solid #79513A;
     border-radius: 12px;
@@ -195,6 +199,7 @@
         margin: 0;
     }
 }
+
 /* ==================================
    اعلان‌های داخل صفحه
 ================================== */

@@ -14,7 +14,19 @@
 <body>
 
     <header>
-        <nav>
+        <h1>Radox Studio</h1>
+
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="باز و بسته کردن منو"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            onclick="toggleMenu()">
+            ☰
+        </button>
+
+        <nav id="main-nav">
             <a href="index.html">خانه</a>
             <a href="products.html">محصولات</a>
             <a href="index.html#about">درباره ما</a>
