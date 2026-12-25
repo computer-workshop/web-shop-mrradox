@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت موفق سفارش | Radox Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .success-box { max-width: 760px; margin: 65px auto; padding: 35px; background:#222; border:1px solid #79513A; border-radius:14px; color:#eee; text-align:center; }
+        .success-icon { font-size:55px; }
+        .success-box h2 { color:#E87524; }
+        .success-details { text-align:right; line-height:2.1; margin:25px 0; padding:18px; background:#171717; border-radius:8px; }
+        .success-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+        .success-actions a { display:inline-block; padding:12px 22px; background:#E87524; color:#fff; border-radius:7px; text-decoration:none; }
+        @media(max-width:600px){.success-box{margin:25px 12px;padding:22px}.success-actions{flex-direction:column}.success-actions a{width:auto}}
+    </style>
+</head>
+<body>
+<header>
+    <h1>Radox Studio</h1>
+    <button class="menu-toggle" id="menu-toggle" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="main-nav" onclick="toggleMenu()">☰</button>
+    <nav id="main-nav">
+        <a href="index.html">خانه</a><a href="products.html">محصولات</a><a href="index.html#about">درباره ما</a><a href="cart.html">سبد خرید</a><a href="orders.html">سفارش‌های من</a>
+    </nav>
+</header>
+<main>
+    <section class="success-box">
+        <div class="success-icon">✓</div>
+        <h2>سفارش شما با موفقیت ثبت شد!</h2>
+        <p>از خرید شما از Radox Studio سپاسگزاریم.</p>
+        <div id="success-details" class="success-details">در حال دریافت اطلاعات سفارش...</div>
+        <div class="success-actions">
+            <a href="orders.html">مشاهده سفارش‌های من</a>
+            <a href="index.html">بازگشت به صفحه اصلی</a>
+        </div>
+    </section>
+</main>
+<script>
+function toggleMenu(){const nav=document.getElementById('main-nav');const button=document.getElementById('menu-toggle');if(!nav||!button)return;nav.classList.toggle('active');const open=nav.classList.contains('active');button.setAttribute('aria-expanded',open);button.textContent=open?'✕':'☰';}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+try {
+ const order=JSON.parse(localStorage.getItem('radox-last-order'));
+ const box=document.getElementById('success-details');
+ if(!order){box.textContent='اطلاعات سفارش اخیر پیدا نشد. برای مشاهده سفارش‌های ثبت‌شده به صفحه سفارش‌ها بروید.';}
+ else {box.innerHTML=`<strong>شماره سفارش:</strong> ${Number(order.id).toLocaleString('fa-IR')}<br><strong>نام خریدار:</strong> ${escapeHTML(order.buyer?.name)}<br><strong>شماره تماس:</strong> ${escapeHTML(order.buyer?.phone)}<br><strong>مبلغ نهایی:</strong> ${Number(order.total).toLocaleString('fa-IR')} تومان<br><strong>روش ارسال:</strong> ${escapeHTML(order.buyer?.shippingMethod)}`;}
+} catch(e){document.getElementById('success-details').textContent='امکان نمایش جزئیات سفارش وجود ندارد.';}
+</script>
+</body>
+</html>
